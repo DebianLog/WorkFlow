@@ -28,8 +28,7 @@ public class Usuario {
         this.ideasCapturadas.add(idea);
         return idea;
     }
-
-    // Getters y Setters
+    
     public String getId() { return id; }
     public String getNombre() { return nombre; }
     public String getEmail() { return email; }

@@ -11,6 +11,8 @@ public class IdeaRapida {
     }
 
     public Tarea convertirATarea(PlanDeAccion plan) {
+        //Crea la tarea con la fecha actual, estado inicial EN_CURSO y la guarda en el plan de acción
+        //que se le dé como parámetro (por supuesto, solo si existe el plan).
         Tarea nuevaTarea = new Tarea(UUID.randomUUID().toString(), this.contenido, new Date());
         if (plan != null) {
             plan.agregarTarea(nuevaTarea);

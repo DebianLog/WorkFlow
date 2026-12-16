@@ -1,5 +1,6 @@
 import java.util.Date;
 
+//Hereda de Usuario y funciona como una capa de seguridad para invitados sin cuenta.
 public class ColaboradorExterno extends Usuario {
     private String tokenAcceso;
     private Date expiracionEnlace;
@@ -11,6 +12,8 @@ public class ColaboradorExterno extends Usuario {
     }
 
     public void actualizarEstadoTarea(Tarea tarea, EstadoSemaforo estado) {
+        //Este código revisa que la fecha sea válida para cambiar el estado de la tarea,
+        //en caso contrario lanza una excepción.
         if (new Date().before(this.expiracionEnlace) && tarea != null) {
             tarea.cambiarEstado(estado);
         } else {

@@ -17,6 +17,8 @@ public class Usuario {
         this.ideasCapturadas = new ArrayList<>();
     }
 
+    //Utilizo el UUID para que el ID sea único en cada una de estas nuevas
+    //instancias que serán creadas sin la intervención del usuario.
     public Espacio crearEspacio(String nombre, TipoArea area) {
         Espacio nuevoEspacio = new Espacio(UUID.randomUUID().toString(), nombre, area);
         this.espacios.add(nuevoEspacio);
